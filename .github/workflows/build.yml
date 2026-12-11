@@ -12,7 +12,7 @@ jobs:
           fetch-depth: 0
       - name: Unzip latest uploaded zip
         run: |
-          ZIP="$(git log -1 --name-only --pretty=format: -- '*.zip' | grep -v '^$' | head -1)"
+          ZIP="$(git log -1 --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -v '^$' | head -1)"
           echo "Using: $ZIP"
           unzip -o "$ZIP"
       - uses: actions/setup-java@v4
